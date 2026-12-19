@@ -10,7 +10,7 @@ public interface OgrenciRepository extends JpaRepository<Ogrenci, Long> {
 
 
     //Kitap alan öğrencilerin öğrenci bilgilerini listeleyin..
-    String QUESTION_2 = "SELECT * FROM ogrenci WHERE ogrno IN (SELECT DISTINCT ogrno FROM islem)";
+    String QUESTION_2 = "SELECT o.* FROM ogrenci o INNER JOIN islem i ON o.ogrno = i.ogrno";
     @Query(value = QUESTION_2, nativeQuery = true)
     List<Ogrenci> findStudentsWithBook();
 
@@ -42,11 +42,11 @@ public interface OgrenciRepository extends JpaRepository<Ogrenci, Long> {
     List<StudentNameCount> findStudentNameCount();
 
 
-    String QUESTION_8 = "SELECT sinif AS sinif, COUNT(*) AS count FROM ogrenci GROUP BY sinif";
+    String QUESTION_8 = "SELECT sinif AS sinif, COUNT(*) AS count FROM ogrenci GROUP BY sinif ORDER BY sinif DESC";
     @Query(value = QUESTION_8, nativeQuery = true)
     List<StudentClassCount> findStudentClassCount();
 
-    String QUESTION_9 = "SELECT o.ad AS ad, o.soyad AS soyad, COUNT(i.kitapno) AS count FROM ogrenci o LEFT JOIN islem i ON o.ogrno = i.ogrno GROUP BY o.ogrno, o.ad, o.soyad";
+    String QUESTION_9 = "SELECT o.ad AS ad, o.soyad AS soyad, COUNT(i.kitapno) AS count FROM ogrenci o INNER JOIN islem i ON o.ogrno = i.ogrno GROUP BY o.ogrno, o.ad, o.soyad, o.sinif ORDER BY o.sinif DESC, o.ad ASC";
     @Query(value = QUESTION_9, nativeQuery = true)
     List<StudentNameSurnameCount> findStudentNameSurnameCount();
 }
